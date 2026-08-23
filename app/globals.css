@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #faf7f5;
+  --paper: #ffffff;
+  --ink: #1c1917;
+  --muted: #78716c;
+  --line: #e7e5e4;
+  --gold: #e63946;
+  --gold-deep: #c1121f;
+  --terracotta: #ff6b35;
+  --charcoal: #292524;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-terracotta: var(--terracotta);
+  --color-charcoal: var(--charcoal);
+  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-fraunces);
+  --font-urdu: var(--font-gulzar);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+::selection {
+  background: #fecdd3;
+  color: var(--ink);
+}
+
+.font-serif {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.font-urdu {
+  font-family: var(--font-gulzar), "Noto Nastaliq Urdu", serif;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  font-weight: 600;
+}
+
+.container-site {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .container-site {
+    width: min(1120px, calc(100% - 4rem));
+  }
+}
+
+.hero-blend {
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.94) 0%,
+    rgb(255 255 255 / 0.82) 42%,
+    rgb(255 255 255 / 0.15) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-blend {
+    background: linear-gradient(
+      to right,
+      var(--paper) 0%,
+      var(--paper) 28%,
+      rgb(255 255 255 / 0.9) 40%,
+      rgb(255 255 255 / 0.45) 54%,
+      transparent 72%
+    );
+  }
+}
+
+.img-zoom:hover img {
+  transform: scale(1.04);
+}
+
+.review-track {
+  animation: review-scroll 42s linear infinite;
+}
+
+@keyframes review-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-track {
+    animation: none;
+  }
+}
